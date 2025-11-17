@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toko Tas Stylish</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #0a0a0a, #1a1a1a, #000000);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: black;
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      display: inline-block;
+      font-size: 40px;
+      font-weight: bold;
+      animation: slideText 4s ease-in-out infinite alternate;
+      background: linear-gradient(90deg, #ff6600, #ffcc00, #ff6600);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes slideText {
+      0% { transform: translateX(-40px); }
+      100% { transform: translateX(40px); }
+    }
+
+    header p {
+      font-size: 18px;
+      color: #ffcc66;
+      margin-top: 5px;
+      letter-spacing: 1px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(255,165,0,0.15), transparent 70%),
+                  radial-gradient(circle at 70% 20%, rgba(255,255,0,0.15), transparent 70%),
+                  radial-gradient(circle at 30% 80%, rgba(255,140,0,0.2), transparent 70%);
+      z-index: -1;
+      animation: bgMove 12s infinite alternate ease-in-out;
+    }
+
+    @keyframes bgMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, -50px); }
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(255,255,255,0.1);
+      width: 220px;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s;
+      backdrop-filter: blur(5px);
+      cursor: pointer;
+    }
+
+    .product:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 20px rgba(255, 165, 0, 0.4);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .price {
+      color: #ff9900;
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #000;
+      color: #ffcc66;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      font-weight: 500;
+    }
+
+    .order-page {
+      display: none;
+      padding: 30px;
+    }
+
+    .order-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 30px;
+    }
+
+    .order-image {
+      flex: 1;
+      text-align: center;
+      max-width: 300px;
+    }
+
+    .order-image img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .order-details {
+      flex: 2;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 3px 10px rgba(255,255,255,0.1);
+      max-width: 600px;
+      color: white;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ff9900;
+      border-radius: 5px;
+      margin-top: 5px;
+      background-color: #111;
+      color: white;
+    }
+
+    button {
+      margin-top: 20px;
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #ff9900;
+    }
+
+    .back-btn {
+      margin-top: 15px;
+      display: inline-block;
+      text-decoration: underline;
+      color: #ffcc66;
+      cursor: pointer;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup {
+      background: #111;
+      border-radius: 15px;
+      text-align: center;
+      padding: 30px 40px;
+      box-shadow: 0 5px 25px rgba(255,165,0,0.3);
+      animation: zoomIn 0.3s ease;
+      max-width: 400px;
+    }
+
+    .popup h2 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    .popup p {
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .popup img {
+      width: 80px;
+      margin-bottom: 15px;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from {transform: scale(0);}
+      to {transform: scale(1);}
+    }
+
+    @keyframes pop {
+      0% {transform: scale(0.5);}
+      100% {transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tiktok Affiliate</h1>
+    <p>Barang-barang berkualitas terbaik ✨</p>
+  </header>
+
+  <!-- Halaman Produk -->
+  <div class="container" id="product-page">
+    <div class="product" onclick="beli('Hyalucera Sun Gel', 22000, 'gambar3.jpeg')">
+      <img src="gambar3.jpeg" alt="Produk 1">
+      <div class="price">Rp.22.000</div>
+    </div>
+
+    <div class="product" onclick="beli('2in1 Hero Combo', 64500, 'gambar4.jpeg')">
+      <img src="gambar4.jpeg" alt="Produk 2">
+      <div class="price">Rp.64.500</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 20000, 'gambar5.jpeg')">
+      <img src="gambar5.jpeg" alt="Produk 3">
+      <div class="price">Rp.20.000</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 2000, 'gambar6.jpeg')">
+      <img src="gambar6.jpeg" alt="Produk 4">
+      <div class="price">Rp.2.000</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 28600, 'gambar7.jpeg')">
+      <img src="gambar7.jpeg" alt="Produk 5">
+      <div class="price">Rp.28.600</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 28000, 'gambar8.jpeg')">
+      <img src="gambar8.jpeg" alt="Produk 6">
+      <div class="price">Rp.28.000</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 30800, 'gambar9.jpeg')">
+      <img src="gambar9.jpeg" alt="Produk 7">
+      <div class="price">Rp.30.800</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 35500, 'gambar10.jpeg')">
+      <img src="gambar10.jpeg" alt="Produk 8">
+      <div class="price">Rp.35.500</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 97000, 'gambar11.jpeg')">
+      <img src="gambar11.jpeg" alt="Produk 9">
+      <div class="price">Rp.97.000</div>
+    </div>
+
+    <div class="product" onclick="beli('Facial Cleanser Farger', 39000, 'gambar12.jpeg')">
+      <img src="gambar12.jpeg" alt="Produk 10">
+      <div class="price">Rp.39.000</div>
+    </div>
+  </div>
+
+  <!-- Halaman Pesanan -->
+  <div class="order-page" id="order-page">
+    <h2>📦 Detail Pesanan</h2>
+    <div class="order-container">
+      <div class="order-image">
+        <img id="order-img" src="">
+        <h3 id="order-name"></h3>
+        <p id="order-price" class="price"></p>
+      </div>
+
+      <div class="order-details">
+        <h3>Alamat Penerima</h3>
+        <form id="order-form">
+          <label>Nama Lengkap</label><input type="text" required>
+          <label>Alamat Lengkap</label><input type="text" required>
+          <label>No. Telepon</label><input type="text" required>
+          <button type="submit">Kirim Pesanan</button>
+        </form>
+        <div class="back-btn" id="back">← Kembali ke Beranda</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Konfirmasi -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <img src="https://cdn-icons-png.flaticon.com/512/845/845646.png" alt="Success">
+      <h2>Pesanan Dikirim 🎉</h2>
+      <p>Terima kasih telah berbelanja di <b>Tiktok Affiliate</b>.<br>Pesanan Anda sedang diproses.</p>
+      <button id="closePopup">Tutup</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Tiktok Affiliate | Semua Hak Dilindungi</p>
+  </footer>
+
+  <script>
+    const productPage = document.getElementById('product-page');
+    const orderPage = document.getElementById('order-page');
+    const orderImg = document.getElementById('order-img');
+    const orderName = document.getElementById('order-name');
+    const orderPrice = document.getElementById('order-price');
+    const form = document.getElementById('order-form');
+    const backBtn = document.getElementById('back');
+    const overlay = document.getElementById('overlay');
+    const closePopup = document.getElementById('closePopup');
+
+    function beli(nama, harga, gambar) {
+      orderImg.src = gambar;
+      orderName.textContent = nama;
+      orderPrice.textContent = "Rp " + harga.toLocaleString();
+      productPage.style.display = 'none';
+      orderPage.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      overlay.style.display = 'flex';
+    });
+
+    closePopup.addEventListener('click', () => {
+      overlay.style.display = 'none';
+      location.reload();
+    });
+
+    backBtn.addEventListener('click', () => {
+      orderPage.style.display = 'none';
+      productPage.style.display = 'flex';
+    });
+  </script>
+</body>
+</html>

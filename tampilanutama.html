@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiktok Affiliate</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #1a1a1a, #000);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Efek cahaya neon di belakang */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,255,255,0.4), transparent 70%),
+                  radial-gradient(circle, rgba(255,0,255,0.3), transparent 70%),
+                  radial-gradient(circle, rgba(255,255,0,0.2), transparent 70%);
+      filter: blur(80px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      animation: moveGlow 10s infinite alternate ease-in-out;
+    }
+
+    @keyframes moveGlow {
+      0% { transform: translate(-50%, -50%) scale(1); }
+      100% { transform: translate(-45%, -55%) scale(1.2); }
+    }
+
+    /* Panel kiri */
+    .sidebar {
+      width: 130px;
+      background-color: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 60px;
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Animasi teks naik turun */
+    .sidebar span {
+      display: inline-block;
+      animation: bounce 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(-20px); }
+      100% { transform: translateY(20px); }
+    }
+
+    /* Konten utama */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.3);
+      border: 3px solid rgba(255,255,255,0.2);
+    }
+
+    .username {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #00ffff;
+    }
+
+    .desc {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 380px;
+      margin-bottom: 30px;
+      color: #e0e0e0;
+    }
+
+    .visit-btn {
+      background: linear-gradient(90deg, #00ffff, #ff00ff, #ffff00);
+      color: black;
+      padding: 12px 60px;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .visit-btn:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: 70px;
+        writing-mode: horizontal-tb;
+        transform: none;
+        font-size: 22px;
+      }
+
+      .sidebar span {
+        animation: bounce 3s ease-in-out infinite alternate;
+      }
+
+      .main-content {
+        padding-top: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <span>Tiktok Affiliate</span>
+  </div>
+
+  <div class="main-content">
+    <img src="gambar2.jpeg" alt="gambar2.jpeg" class="profile-pic">
+    <div class="username">@Persoap</div>
+    <div class="desc">
+      Klik kunjungi di bawah, <br>
+      agar kalian bisa melihat, <br>
+      ada apa saja produk yang saya punya.
+    </div>
+    <button class="visit-btn" onclick="window.location.href='produk.html'">
+      Kunjungi
+    </button>
+  </div>
+
+</body>
+</html>
